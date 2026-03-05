@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "B站视频笔记插件",
+  "version": "1.0.0",
+  "description": "在B站视频页面记录笔记，支持截图和时间戳跳转",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "commands",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bilibili.com/*", "*://bilibili.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站笔记",
+    "default_icon": {
+      "16": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    }
+  },
+  "icons": {
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "commands": {
+    "open-note-input": {
+      "suggested_key": {
+        "default": "Alt+N"
+      },
+      "description": "打开笔记输入框"
+    }
+  }
+}
