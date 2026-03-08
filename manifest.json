@@ -1,15 +1,17 @@
 {
   "manifest_version": 3,
   "name": "B站视频笔记插件",
-  "version": "1.0.0",
-  "description": "在B站视频页面记录笔记，支持截图和时间戳跳转",
+  "version": "3.0.0",
+  "description": "在B站视频页面记录学习笔记，支持时间轴、标签、截图、侧边栏和导出",
   "permissions": [
     "activeTab",
     "storage",
     "unlimitedStorage",
     "scripting",
     "commands",
-    "downloads"
+    "downloads",
+    "sidePanel",
+    "contextMenus"
   ],
   "host_permissions": [
     "*://*.bilibili.com/*"
@@ -20,10 +22,17 @@
   "content_scripts": [
     {
       "matches": ["*://*.bilibili.com/*", "*://bilibili.com/*"],
-      "js": ["content.js"],
-      "css": ["content.css"]
+      "js": [
+        "content/screenshot.js",
+        "content/noteUI.js",
+        "content/content.js"
+      ],
+      "css": ["style/content.css"]
     }
   ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "B站笔记",
@@ -40,10 +49,18 @@
   },
   "commands": {
     "open-note-input": {
-      "suggested_key": {
-        "default": "Alt+N"
-      },
+      "suggested_key": { "default": "Alt+N" },
       "description": "打开笔记输入框"
+    },
+    "quick-screenshot": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "快速截图并保存"
+    },
+    "jump-prev-note": {
+      "description": "跳转到上一条笔记"
+    },
+    "jump-next-note": {
+      "description": "跳转到下一条笔记"
     }
   }
 }

@@ -1,4 +1,9 @@
-/* 内容脚本样式 */
+/**
+ * content.css - 内容脚本样式
+ * 注入到B站页面，控制笔记输入弹窗和通知的外观
+ */
+
+/* ===== 笔记输入弹窗 ===== */
 
 #bilibili-note-input {
   position: fixed;
@@ -16,6 +21,7 @@
   overflow: hidden;
 }
 
+/* 头部 */
 .note-input-header {
   display: flex;
   justify-content: space-between;
@@ -46,6 +52,7 @@
   opacity: 0.8;
 }
 
+/* 主体 */
 .note-input-body {
   padding: 20px;
 }
@@ -83,6 +90,7 @@
   background: #FFA000;
 }
 
+/* 文本输入区 */
 .note-textarea {
   width: 100%;
   min-height: 120px;
@@ -102,6 +110,7 @@
   box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.1);
 }
 
+/* 操作提示 */
 .note-hint {
   font-size: 12px;
   color: #999;
@@ -110,6 +119,7 @@
   text-align: right;
 }
 
+/* 截图预览 */
 .screenshot-preview {
   margin-top: 16px;
 }
@@ -143,6 +153,7 @@
   background: #ff2e43;
 }
 
+/* 底部操作栏 */
 .note-input-footer {
   display: flex;
   justify-content: flex-end;
@@ -184,7 +195,8 @@
   border-color: #FFA000;
 }
 
-/* 通知样式 */
+/* ===== 页面通知 ===== */
+
 .bilibili-note-notification {
   position: fixed;
   top: 20px;
@@ -203,4 +215,56 @@
   10% { opacity: 1; transform: translateY(0); }
   90% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ===== B站暗色模式适配 ===== */
+html[data-darkreader-scheme="dark"] .note-input-container,
+html.dark .note-input-container,
+body.dark .note-input-container {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+html[data-darkreader-scheme="dark"] .note-input-body,
+html.dark .note-input-body,
+body.dark .note-input-body {
+  color: #e0e0e0;
+}
+
+html[data-darkreader-scheme="dark"] .timestamp-display,
+html.dark .timestamp-display {
+  background: #333;
+}
+
+html[data-darkreader-scheme="dark"] .note-textarea,
+html.dark .note-textarea {
+  background: #333;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+html[data-darkreader-scheme="dark"] .note-input-footer,
+html.dark .note-input-footer {
+  background: #2a2a2a;
+  border-color: #333;
+}
+
+html[data-darkreader-scheme="dark"] .cancel-btn,
+html.dark .cancel-btn {
+  background: #333;
+  color: #ccc;
+  border-color: #444;
+}
+
+/* ===== 视频进度条笔记标记 ===== */
+.bili-note-marker {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fb7299;
+  border-radius: 50%;
+  z-index: 30;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 0 3px rgba(251,114,153,0.6);
 }
